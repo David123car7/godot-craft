@@ -1,23 +1,10 @@
-[gd_scene format=4 uid="uid://dsmoy2xl4ryu"]
+[gd_scene format=3 uid="uid://dsmoy2xl4ryu"]
 
+[ext_resource type="Script" uid="uid://dpvvqecfpaexi" path="res://GodotCraft.cs" id="1_sqa0i"]
 [ext_resource type="Script" uid="uid://chxxik68is27l" path="res://debug/DebugController.cs" id="2_twpsu"]
 [ext_resource type="Script" uid="uid://b16bcv70shgbf" path="res://world/WorldGeneration.cs" id="3_lrqlo"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_olrw0"]
-_surfaces = [{
-"aabb": AABB(0, 0, 0, 2, 1, 1),
-"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAACAPwAAAAAAAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAAAAAgD8AAIA/AAAAAAAAgD8="),
-"format": 34359742487,
-"index_count": 60,
-"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 40,
-"vertex_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAgD8AAIA/AAAAAAAAgD8AAIA/AAAAAAAAAAAAAIA/AACAPwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAAAAAAAAAAIA/AAAAQAAAgD8AAIA/AAAAQAAAgD8AAAAAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAIA/AACAPwAAgD8AAAAAAAAAQAAAgD8AAAAAAAAAQAAAgD8AAIA/AACAPwAAgD8AAIA/AACAPwAAAAAAAIA/AAAAQAAAAAAAAIA/AAAAQAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAQAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAAAAAAAAAAAAAQAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAQAAAgD8AAIA/AAAAQAAAAAAAAIA/AACAPwAAAAAAAIA/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+///////9/AID//////38AgP//////fwCA//////9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP///3//f/+/////f/9//7////9//3//v////3//f/+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v///////fwCA//////9/AID//////38AgP//////fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AIA=")
-}]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lrqlo"]
-data = PackedVector3Array(0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 2, 1, 1, 2, 1, 0, 2, 0, 0, 2, 1, 1, 2, 0, 0, 2, 0, 1, 1, 1, 0, 2, 1, 0, 2, 1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 1, 1, 0, 1, 2, 0, 1, 2, 0, 0, 1, 0, 1, 2, 0, 0, 1, 0, 0, 2, 1, 0, 1, 1, 0, 1, 0, 0, 2, 1, 0, 1, 0, 0, 2, 0, 0, 1, 1, 1, 2, 1, 1, 2, 0, 1, 1, 1, 1, 2, 0, 1, 1, 0, 1)
+[ext_resource type="PackedScene" uid="uid://b3g23jm8i8l6x" path="res://player/character_body_3d.tscn" id="3_sqa0i"]
+[ext_resource type="Material" uid="uid://bjld74eqasiuh" path="res://common/materials/gray.tres" id="5_jh1ax"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky1"]
 
@@ -30,16 +17,13 @@ sky = SubResource("Sky_main1")
 ambient_light_source = 3
 tonemap_mode = 2
 
-[node name="Root" type="Node3D" unique_id=685028353]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sqa0i"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=396601829]
-mesh = SubResource("ArrayMesh_olrw0")
-script = ExtResource("3_lrqlo")
-
-[node name="MeshInstance3D_col" type="StaticBody3D" parent="MeshInstance3D" unique_id=699336713]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/MeshInstance3D_col" unique_id=1296570545]
-shape = SubResource("ConcavePolygonShape3D_lrqlo")
+[node name="Root" type="Node3D" unique_id=685028353 node_paths=PackedStringArray("firstPersonController", "debugController", "worldGeneration")]
+script = ExtResource("1_sqa0i")
+firstPersonController = NodePath("CharacterBody3D")
+debugController = NodePath("DebugController")
+worldGeneration = NodePath("WorldGeneration")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1370266999]
 environment = SubResource("Environment_main1")
@@ -48,9 +32,18 @@ environment = SubResource("Environment_main1")
 transform = Transform3D(0.86602527, -0.38302252, 0.32139382, 0, 0.64278734, 0.7660447, -0.50000024, -0.66341406, 0.55667007, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Node3D" type="Node3D" parent="." unique_id=464141118 node_paths=PackedStringArray("camera")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3344386, 0)
+[node name="DebugController" type="Node3D" parent="." unique_id=464141118 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_twpsu")
 camera = NodePath("Camera3D")
 
-[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=2038870392]
+[node name="Camera3D" type="Camera3D" parent="DebugController" unique_id=2038870392]
+
+[node name="WorldGeneration" type="Node3D" parent="." unique_id=55559477]
+script = ExtResource("3_lrqlo")
+
+[node name="CharacterBody3D" parent="." unique_id=402595408 instance=ExtResource("3_sqa0i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.474809, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1593601852]
+material_override = ExtResource("5_jh1ax")
+mesh = SubResource("CapsuleMesh_sqa0i")

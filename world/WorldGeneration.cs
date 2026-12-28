@@ -1,76 +1,60 @@
 using System.Collections.Generic;
 using Godot;
 
-[Tool]
-public partial class WorldGeneration : MeshInstance3D
+public partial class WorldGeneration : Node3D
 {
-	private List<Vector3> verts = [];
-	private List<Vector2> uvs = [];
-	private List<Vector3> normals = [];
-	private List<int> indices = [];
-
-	private Vector3[] faceNormals =
-	{
-		Vector3.Up,
-		Vector3.Down,
-		Vector3.Back,
-		Vector3.Forward,
-		Vector3.Right,
-		Vector3.Left,
-	};
-
-	private readonly Blocks blocks = new();
+	private Dictionary<Vector3I, Chunk> chunks = [];
 
 	public override void _Ready()
 	{
 		RenderingServer.SetDebugGenerateWireframes(true); //For the Debug
-		Godot.Collections.Array surfaceArray = [];
-		surfaceArray.Resize((int)Mesh.ArrayType.Max);
+	}
 
-		blocks.AddCube(new Vector3I(0, 0, 0));
-		blocks.AddCube(new Vector3I(1, 0, 0));
+	public void UpdateChunks(Vector3 position)
+	{
+		int chunkX = Mathf.FloorToInt(position.X / WorldSettings.ChunkSize);
+		int chunkZ = Mathf.FloorToInt(position.Z / WorldSettings.ChunkSize);
 
-		//Must have its own method
-		foreach (var block in blocks.BlocksData)
+		for (
+			int x = chunkX - WorldSettings.ChunksDistance;
+			x <= chunkX + WorldSettings.ChunksDistance;
+			x++
+		)
 		{
-			var faces = blocks.GetCubeFaces(block);
-			foreach (var face in faces)
+			for (
+				int z = chunkZ - WorldSettings.ChunksDistance;
+				z <= chunkZ + WorldSettings.ChunksDistance;
+				z++
+			)
 			{
-				AddFace(block, face);
+				CreateChunk(new Vector3I(x, 0, z));
 			}
 		}
 
-		surfaceArray[(int)Mesh.ArrayType.Vertex] = verts.ToArray();
-		surfaceArray[(int)Mesh.ArrayType.TexUV] = uvs.ToArray();
-		surfaceArray[(int)Mesh.ArrayType.Normal] = normals.ToArray();
-		surfaceArray[(int)Mesh.ArrayType.Index] = indices.ToArray();
-
-		//The Mesh must be ArrayMesh in the inspector
-		var arrMesh = Mesh as ArrayMesh;
-		if (arrMesh != null)
+		foreach (var pos in chunks.Keys)
 		{
-			//Because i am testing with [Tool]
-			arrMesh.ClearSurfaces();
-			foreach (Node child in GetChildren())
-				child.QueueFree();
-
-			arrMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, surfaceArray);
-			CreateTrimeshCollision();
+			if (
+				pos.X < chunkX - WorldSettings.ChunksDistance
+				|| pos.X > chunkX + WorldSettings.ChunksDistance
+				|| pos.Z < chunkZ - WorldSettings.ChunksDistance
+				|| pos.Z > chunkZ + WorldSettings.ChunksDistance
+			)
+			{
+				chunks[pos].QueueFree();
+				chunks.Remove(pos);
+			}
 		}
 	}
 
-	public override void _Process(double delta) { }
-
-	public void AddFace(Vector3I pos, Vector3I face)
+	public void CreateChunk(Vector3I pos)
 	{
-		int x = verts.Count;
-		foreach (var k in MeshData.FaceVerts[face])
-		{
-			verts.Add(pos + k);
-		}
-		uvs.AddRange(MeshData.FaceUvs);
-		for (int i = 0; i < 4; i++)
-			normals.Add(face);
-		indices.AddRange(new int[] { x, x + 1, x + 2, x, x + 2, x + 3 });
+		if (chunks.ContainsKey(pos))
+			return;
+
+		var chunk = new Chunk();
+		chunk.Mesh = new ArrayMesh();
+		chunk.BuildChunk(pos);
+		chunks.Add(pos, chunk);
+		AddChild(chunk);
 	}
 }
