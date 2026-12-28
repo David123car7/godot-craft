@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://chxxik68is27l" path="res://debug/DebugController.cs" id="2_twpsu"]
 [ext_resource type="Script" uid="uid://b16bcv70shgbf" path="res://world/WorldGeneration.cs" id="3_lrqlo"]
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_lrqlo"]
-
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky1"]
 
 [sub_resource type="Sky" id="Sky_main1"]
@@ -17,10 +15,6 @@ ambient_light_source = 3
 tonemap_mode = 2
 
 [node name="Root" type="Node3D" unique_id=685028353]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=396601829]
-mesh = SubResource("ArrayMesh_lrqlo")
-script = ExtResource("3_lrqlo")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1370266999]
 environment = SubResource("Environment_main1")
@@ -35,3 +29,6 @@ script = ExtResource("2_twpsu")
 camera = NodePath("Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=2038870392]
+
+[node name="WorldGeneration" type="Node3D" parent="." unique_id=55559477]
+script = ExtResource("3_lrqlo")
