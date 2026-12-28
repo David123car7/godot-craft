@@ -1,6 +1,12 @@
 using System.Collections.Generic;
 using Godot;
 
+public enum BlockType : byte
+{
+	Air, // 0: the value of every unset array slot
+	Solid,
+}
+
 public partial class Chunk : MeshInstance3D
 {
 	private List<Vector3> verts = [];
@@ -138,6 +144,7 @@ public partial class Chunk : MeshInstance3D
 		{
 			arrMesh.ClearSurfaces();
 			arrMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, surfaceArray);
+			CreateTrimeshCollision();
 		}
 	}
 }

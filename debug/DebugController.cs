@@ -55,4 +55,9 @@ public partial class DebugController : Node3D
 		rot.X = Mathf.Clamp(rot.X, Mathf.DegToRad(-89), Mathf.DegToRad(89));
 		camera.Rotation = rot;
 	}
+
+	public void MakeCameraCurrent()
+	{
+		camera.MakeCurrent();
+	}
 }

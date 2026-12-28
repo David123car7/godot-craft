@@ -5,18 +5,15 @@ public partial class WorldGeneration : Node3D
 {
 	private Dictionary<Vector3I, Chunk> chunks = [];
 
-	[Export]
-	private Node3D playerNode;
-
 	public override void _Ready()
 	{
 		RenderingServer.SetDebugGenerateWireframes(true); //For the Debug
 	}
 
-	public override void _PhysicsProcess(double delta)
+	public void UpdateChunks(Vector3 position)
 	{
-		int chunkX = Mathf.FloorToInt(playerNode.GlobalPosition.X / WorldSettings.ChunkSize);
-		int chunkZ = Mathf.FloorToInt(playerNode.GlobalPosition.Z / WorldSettings.ChunkSize);
+		int chunkX = Mathf.FloorToInt(position.X / WorldSettings.ChunkSize);
+		int chunkZ = Mathf.FloorToInt(position.Z / WorldSettings.ChunkSize);
 
 		for (
 			int x = chunkX - WorldSettings.ChunksDistance;

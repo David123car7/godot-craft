@@ -85,4 +85,9 @@ public partial class FirstPersonController : CharacterBody3D
 		velocity.Y = jumpForce;
 		Velocity = velocity;
 	}
+
+	public void MakeCameraCurrent()
+	{
+		camera.MakeCurrent();
+	}
 }
