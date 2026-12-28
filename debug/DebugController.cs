@@ -7,7 +7,7 @@ public partial class DebugController : Node3D
 	public float sensitivity = 0.003f;
 
 	[Export]
-	public float speed = 6f;
+	public float speed = 12f;
 
 	[Export]
 	public Camera3D camera;

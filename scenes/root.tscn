@@ -23,12 +23,13 @@ environment = SubResource("Environment_main1")
 transform = Transform3D(0.86602527, -0.38302252, 0.32139382, 0, 0.64278734, 0.7660447, -0.50000024, -0.66341406, 0.55667007, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Node3D" type="Node3D" parent="." unique_id=464141118 node_paths=PackedStringArray("camera")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3344386, 0)
+[node name="DebugController" type="Node3D" parent="." unique_id=464141118 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
 script = ExtResource("2_twpsu")
 camera = NodePath("Camera3D")
 
-[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=2038870392]
+[node name="Camera3D" type="Camera3D" parent="DebugController" unique_id=2038870392]
 
-[node name="WorldGeneration" type="Node3D" parent="." unique_id=55559477]
+[node name="WorldGeneration" type="Node3D" parent="." unique_id=55559477 node_paths=PackedStringArray("playerNode")]
 script = ExtResource("3_lrqlo")
+playerNode = NodePath("../DebugController")
