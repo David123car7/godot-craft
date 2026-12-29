@@ -26,7 +26,7 @@ public partial class Chunk : MeshInstance3D
 
 		for (int x = 0; x < WorldSettings.ChunkSize; x++)
 		{
-			for (int y = 0; y < WorldSettings.ChunkHeight; y++)
+			for (int y = 0; y < WorldSettings.ChunkHeight / 2; y++)
 			{
 				for (int z = 0; z < WorldSettings.ChunkSize; z++)
 				{
