@@ -18,11 +18,23 @@ public partial class FirstPersonController : CharacterBody3D
 	[Export]
 	public Camera3D camera;
 
+	[Export]
+	public RayCast3D rayCast;
+
+	private const float rayLength = 1000.0f;
 	private float currentSpeed;
+
+	[Signal]
+	public delegate void BlockBreakRequestedEventHandler(Vector3I blockPos);
+
+	[Signal]
+	public delegate void BlockPlaceRequestedEventHandler(Vector3I blockPos);
 
 	public override void _Ready()
 	{
 		Input.MouseMode = Input.MouseModeEnum.Captured;
+		rayCast.AddException(this);
+		rayCast.Enabled = true;
 		currentSpeed = speed;
 	}
 
@@ -48,7 +60,30 @@ public partial class FirstPersonController : CharacterBody3D
 	{
 		if (@event is InputEventMouseMotion eventMouseMotion)
 			RotateView(eventMouseMotion);
+
+		if (@event is InputEventMouseButton eventMouseButton && eventMouseButton.Pressed)
+		{
+			rayCast.ForceRaycastUpdate();
+			if (rayCast.IsColliding())
+			{
+				var collider = (Node)rayCast.GetCollider();
+				var point = rayCast.GetCollisionPoint();
+				var normal = rayCast.GetCollisionNormal();
+				if (eventMouseButton.ButtonIndex == MouseButton.Left)
+				{
+					Vector3I blockPos = (Vector3I)(point - normal * 0.5f).Floor();
+					EmitSignal(SignalName.BlockBreakRequested, blockPos);
+				}
+				else if (eventMouseButton.ButtonIndex == MouseButton.Right)
+				{
+					Vector3I blockPos = (Vector3I)(point + normal * 0.5f).Floor();
+					EmitSignal(SignalName.BlockPlaceRequested, blockPos);
+				}
+			}
+		}
 	}
+
+	private void CameraRaycast() { }
 
 	public void Gravity(double delta)
 	{

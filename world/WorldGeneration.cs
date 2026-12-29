@@ -57,4 +57,22 @@ public partial class WorldGeneration : Node3D
 		chunks.Add(pos, chunk);
 		AddChild(chunk);
 	}
+
+	public void RemoveBlock(Vector3I position)
+	{
+		int chunkX = Mathf.FloorToInt((float)position.X / WorldSettings.ChunkSize);
+		int chunkZ = Mathf.FloorToInt((float)position.Z / WorldSettings.ChunkSize);
+		int x = position.X - WorldSettings.ChunkSize * chunkX;
+		int z = position.Z - WorldSettings.ChunkSize * chunkZ;
+		chunks[new Vector3I(chunkX, 0, chunkZ)].RemoveBlock(x, position.Y, z);
+	}
+
+	public void PlaceBlock(Vector3I position)
+	{
+		int chunkX = Mathf.FloorToInt((float)position.X / WorldSettings.ChunkSize);
+		int chunkZ = Mathf.FloorToInt((float)position.Z / WorldSettings.ChunkSize);
+		int x = position.X - WorldSettings.ChunkSize * chunkX;
+		int z = position.Z - WorldSettings.ChunkSize * chunkZ;
+		chunks[new Vector3I(chunkX, 0, chunkZ)].PlaceBlock(x, position.Y, z);
+	}
 }
