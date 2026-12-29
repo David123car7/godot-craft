@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://chxxik68is27l" path="res://debug/DebugController.cs" id="2_twpsu"]
 [ext_resource type="Script" uid="uid://b16bcv70shgbf" path="res://world/WorldGeneration.cs" id="3_lrqlo"]
 [ext_resource type="PackedScene" uid="uid://b3g23jm8i8l6x" path="res://player/character_body_3d.tscn" id="3_sqa0i"]
-[ext_resource type="Material" uid="uid://bjld74eqasiuh" path="res://common/materials/gray.tres" id="5_jh1ax"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky1"]
 
@@ -16,8 +15,6 @@ background_mode = 2
 sky = SubResource("Sky_main1")
 ambient_light_source = 3
 tonemap_mode = 2
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_sqa0i"]
 
 [node name="Root" type="Node3D" unique_id=685028353 node_paths=PackedStringArray("firstPersonController", "debugController", "worldGeneration")]
 script = ExtResource("1_sqa0i")
@@ -42,8 +39,4 @@ camera = NodePath("Camera3D")
 script = ExtResource("3_lrqlo")
 
 [node name="CharacterBody3D" parent="." unique_id=402595408 instance=ExtResource("3_sqa0i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.474809, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1593601852]
-material_override = ExtResource("5_jh1ax")
-mesh = SubResource("CapsuleMesh_sqa0i")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.106785, 0)

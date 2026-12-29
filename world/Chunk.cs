@@ -26,7 +26,7 @@ public partial class Chunk : MeshInstance3D
 
 		for (int x = 0; x < WorldSettings.ChunkSize; x++)
 		{
-			for (int y = 0; y < WorldSettings.ChunkHeight; y++)
+			for (int y = 0; y < WorldSettings.ChunkHeight / 2; y++)
 			{
 				for (int z = 0; z < WorldSettings.ChunkSize; z++)
 				{
@@ -125,10 +125,13 @@ public partial class Chunk : MeshInstance3D
 			{
 				for (int z = 0; z < WorldSettings.ChunkSize; z++)
 				{
-					var faces = GetBlockFaces(x, y, z);
-					foreach (var face in faces)
+					if (chunkArray[x, y, z] != BlockType.Air)
 					{
-						AddFace(new Vector3I(x, y, z), face);
+						var faces = GetBlockFaces(x, y, z);
+						foreach (var face in faces)
+						{
+							AddFace(new Vector3I(x, y, z), face);
+						}
 					}
 				}
 			}
@@ -144,7 +147,24 @@ public partial class Chunk : MeshInstance3D
 		{
 			arrMesh.ClearSurfaces();
 			arrMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, surfaceArray);
+			foreach (var node in GetChildren())
+			{
+				RemoveChild(node);
+				node.QueueFree();
+			}
 			CreateTrimeshCollision();
 		}
+	}
+
+	public void RemoveBlock(int x, int y, int z)
+	{
+		chunkArray[x, y, z] = BlockType.Air;
+		BuildMesh();
+	}
+
+	public void PlaceBlock(int x, int y, int z)
+	{
+		chunkArray[x, y, z] = BlockType.Solid;
+		BuildMesh();
 	}
 }
