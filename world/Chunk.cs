@@ -15,7 +15,9 @@ public partial class Chunk : MeshInstance3D
 	private List<Vector3> normals = [];
 	private List<int> indices = [];
 
-	public bool needsMesh { get; private set; } = false;
+	public bool needsMesh { get; set; } = false;
+	public bool needsNeighoursMesh { get; set; } = false;
+	public bool needsRemoval { get; set; } = false;
 
 	public Func<int, int, int, BlockType> GetWorldBlock;
 
@@ -39,7 +41,6 @@ public partial class Chunk : MeshInstance3D
 				}
 			}
 		}
-		needsMesh = true;
 	}
 
 	public void BuildChunkMesh()
@@ -87,7 +88,6 @@ public partial class Chunk : MeshInstance3D
 			}
 			CreateTrimeshCollision();
 		}
-		needsMesh = false;
 	}
 
 	private void AddFace(Vector3I pos, Vector3I face)
