@@ -15,10 +15,6 @@ public partial class Chunk : MeshInstance3D
 	private List<Vector3> normals = [];
 	private List<int> indices = [];
 
-	public bool needsMesh { get; set; } = false;
-	public bool needsNeighoursMesh { get; set; } = false;
-	public bool needsRemoval { get; set; } = false;
-
 	public Func<int, int, int, BlockType> GetWorldBlock;
 
 	private BlockType[,,] chunkArray = new BlockType[
@@ -185,13 +181,11 @@ public partial class Chunk : MeshInstance3D
 	public void RemoveBlock(int x, int y, int z)
 	{
 		chunkArray[x, y, z] = BlockType.Air;
-		needsMesh = true;
 	}
 
 	public void PlaceBlock(int x, int y, int z)
 	{
 		chunkArray[x, y, z] = BlockType.Solid;
-		needsMesh = true;
 	}
 
 	public BlockType GetBlockType(int x, int y, int z)
